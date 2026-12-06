@@ -2,6 +2,7 @@
 
 namespace App\Services\Tmdb;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -15,6 +16,11 @@ use Illuminate\Support\Str;
  *  - "pilot" finds a show with no known air date or poster.
  *  - "offline" acts as if TMDB can't be reached.
  *  - Anything else finds nothing.
+ *
+ * Every show it finds can be added. Severance has two seasons and a special,
+ * The Office (US) has three short seasons, and the rest have one season. The
+ * episodes of the first season of Severance have descriptions; the others
+ * have none.
  *
  * Never bound in production: see AppServiceProvider.
  */
@@ -41,6 +47,67 @@ class FakeTmdbClient extends TmdbClient
         return $this->shows()
             ->filter(fn (TmdbShow $show) => $needle !== '' && Str::contains(Str::lower($show->name), $needle))
             ->values();
+    }
+
+    public function showDetails(int $tmdbId): TmdbShowDetails
+    {
+        $show = $this->shows()->firstWhere('tmdbId', $tmdbId)
+            ?? throw new TmdbUnavailableException("The fake TMDB has no show {$tmdbId}.");
+
+        $seasons = match ($tmdbId) {
+            95396 => [
+                $this->season($tmdbId, 1, '2022-02-18', ['Good News About Hell', 'Half Loop', 'In Perpetuity', 'The You You Are', 'The Grim Barbarity of Optics and Design', 'Hide and Seek', 'Defiant Jazz', "What's for Dinner?", 'The We We Are']),
+                $this->season($tmdbId, 2, '2025-01-17', ['Hello, Ms. Cobel', 'Goodbye, Mrs. Selvig', 'Who Is Alive?', 'Woe\'s Hollow']),
+                $this->season($tmdbId, 0, '2022-04-08', ['Inside Severance']),
+            ],
+            2316 => [
+                $this->season($tmdbId, 1, '2005-03-24', ['Pilot', 'Diversity Day', 'Health Care']),
+                $this->season($tmdbId, 2, '2005-09-20', ['The Dundies', 'Sexual Harassment']),
+                $this->season($tmdbId, 3, '2006-09-21', ['Gay Witch Hunt']),
+            ],
+            999999901 => [$this->season($tmdbId, 1, null, ['Pilot'])],
+            default => [$this->season($tmdbId, 1, $show->firstAirYear === null ? null : "{$show->firstAirYear}-01-01", ['Episode 1', 'Episode 2'])],
+        };
+
+        return new TmdbShowDetails(
+            tmdbId: $show->tmdbId,
+            name: $show->name,
+            firstAirDate: $show->firstAirYear === null ? null : CarbonImmutable::create($show->firstAirYear, 1, 1),
+            imdbId: $tmdbId === 999999901 ? null : 'tt'.str_pad((string) $tmdbId, 7, '0', STR_PAD_LEFT),
+            seasons: $seasons,
+        );
+    }
+
+    public function episodeOverview(int $showTmdbId, int $seasonNumber, int $episodeNumber): ?string
+    {
+        if ($showTmdbId !== 95396 || $seasonNumber !== 1) {
+            return null;
+        }
+
+        return "In episode {$episodeNumber}, the severed workers of Lumon's Macrodata Refinement team dig a little deeper.";
+    }
+
+    /**
+     * A season whose episodes air a week apart from the given date.
+     *
+     * @param  list<string>  $episodeNames
+     */
+    private function season(int $showTmdbId, int $number, ?string $airDate, array $episodeNames): TmdbSeason
+    {
+        $airDate = $airDate === null ? null : CarbonImmutable::parse($airDate);
+
+        return new TmdbSeason(
+            tmdbId: $showTmdbId * 100 + $number,
+            number: $number,
+            name: $number === 0 ? 'Specials' : "Season {$number}",
+            airDate: $airDate,
+            episodes: array_map(fn (string $name, int $index) => new TmdbEpisode(
+                tmdbId: ($showTmdbId * 100 + $number) * 100 + $index + 1,
+                number: $index + 1,
+                name: $name,
+                airDate: $airDate?->addWeeks($index),
+            ), $episodeNames, array_keys($episodeNames)),
+        );
     }
 
     /**

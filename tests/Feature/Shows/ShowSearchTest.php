@@ -81,6 +81,7 @@ test('searching lists the matching TV shows with their title, first-air year and
             ->has('results', 1)
             ->where('results.0', [
                 'tmdbId' => 95396,
+                'addedShowId' => null,
                 'name' => 'Severance',
                 'firstAirYear' => 2022,
                 'posterUrl' => 'https://image.tmdb.org/t/p/w185/severance.jpg',

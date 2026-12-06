@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Form, Head, router } from '@inertiajs/vue3';
-import { Search, Tv, X } from '@lucide/vue';
+import { Form, Head, Link, router } from '@inertiajs/vue3';
+import { Check, Plus, Search, Tv, X } from '@lucide/vue';
 import { nextTick, ref, watch } from 'vue';
 import AlertError from '@/components/AlertError.vue';
 import Heading from '@/components/Heading.vue';
@@ -8,10 +8,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { search } from '@/routes/shows';
+import { search, show as showPage, store } from '@/routes/shows';
 
 type ShowResult = {
     tmdbId: number;
+    addedShowId: number | null;
     name: string;
     firstAirYear: number | null;
     posterUrl: string | null;
@@ -170,6 +171,43 @@ function clear(): void {
                         >
                             {{ show.overview }}
                         </p>
+                    </div>
+
+                    <div class="shrink-0 self-center">
+                        <Button
+                            v-if="show.addedShowId !== null"
+                            variant="outline"
+                            as-child
+                        >
+                            <Link
+                                :href="showPage(show.addedShowId)"
+                                data-test="added-show"
+                            >
+                                <Check />
+                                In your archive
+                            </Link>
+                        </Button>
+                        <Form
+                            v-else
+                            v-bind="store.form()"
+                            v-slot="{ processing }"
+                        >
+                            <input
+                                type="hidden"
+                                name="tmdb_id"
+                                :value="show.tmdbId"
+                            />
+                            <Button
+                                type="submit"
+                                :disabled="processing"
+                                :aria-label="`Add ${show.name} to your archive`"
+                                data-test="add-show"
+                            >
+                                <Spinner v-if="processing" />
+                                <Plus v-else />
+                                Add
+                            </Button>
+                        </Form>
                     </div>
                 </li>
             </ul>

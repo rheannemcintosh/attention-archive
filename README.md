@@ -208,7 +208,7 @@ The PHP requirement in `composer.json` must also never be lower than the oldest 
 
 ### Trying Show Search Locally
 
-Show search uses [TMDB](https://www.themoviedb.org/). To use the real TMDB, put an API Read Access Token from [your TMDB API settings](https://www.themoviedb.org/settings/api) in `.env` as `TMDB_TOKEN`.
+Show search, adding a show and episode descriptions use [TMDB](https://www.themoviedb.org/). Adding a show saves its seasons and episodes with their number, name and release date. Episode descriptions aren't saved: each one is fetched from TMDB when the episode is opened. To use the real TMDB, put an API Read Access Token from [your TMDB API settings](https://www.themoviedb.org/settings/api) in `.env` as `TMDB_TOKEN`.
 
 To try search without a token or a network, use the built-in stand-in for TMDB instead:
 
@@ -233,6 +233,8 @@ Then open **Search for a TV show** in the sidebar. The stand-in knows a few show
 | `pilot`       | A show with no known air date or poster.                         |
 | `offline`     | The message asking you to try again later, as if TMDB were down. |
 | Anything else | No shows found.                                                  |
+
+Every show it finds can be added with **Add**. Severance has two seasons and a special, and the episodes of its first season have descriptions. The Office (US) has three short seasons. The other shows have one season, and their episodes have no description. The fake's shows have made-up IMDb links.
 
 `TMDB_FAKE` is ignored in production, so the real TMDB is always used there.
 
