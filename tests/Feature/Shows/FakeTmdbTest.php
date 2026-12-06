@@ -1,5 +1,7 @@
 <?php
 
+use App\Enums\MediaType;
+use App\Models\MediaItem;
 use App\Models\User;
 use App\Services\Tmdb\FakeTmdbClient;
 use App\Services\Tmdb\TmdbClient;
@@ -66,3 +68,27 @@ test('the fake covers no matches, a show with no year or poster, and being offli
 
     $fake->searchShows(FakeTmdbClient::OFFLINE_QUERY);
 })->throws(TmdbUnavailableException::class);
+
+test('a show can be added and its episodes opened with the fake, without reaching TMDB', function () {
+    config()->set('services.tmdb.fake', true);
+    freshTmdbClient();
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->post(route('shows.store'), ['tmdb_id' => 95396])->assertRedirect();
+
+    $show = MediaItem::where('type', MediaType::Show)->sole();
+    $episode = MediaItem::where('title', 'Half Loop')->sole();
+
+    $this->actingAs($user)
+        ->get(route('shows.show', $show))
+        ->assertInertia(fn (Assert $page) => $page
+            ->has('seasons', 3)
+            ->where('seasons.2.title', 'Specials')
+            ->where('show.imdbUrl', 'https://www.imdb.com/title/tt0095396/'));
+
+    $this->actingAs($user)
+        ->getJson(route('shows.episodes.show', [$show, $episode]))
+        ->assertJsonPath('overview', fn (string $overview) => str_contains($overview, 'episode 2'));
+
+    Http::assertNothingSent();
+});

@@ -75,6 +75,7 @@ class MediaItem extends Model
     {
         return [
             'type' => MediaType::class,
+            'parent_id' => 'integer',
             'number' => 'integer',
             'released_on' => 'immutable_date',
             'tmdb_id' => 'integer',

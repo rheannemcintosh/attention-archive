@@ -57,6 +57,8 @@ class MediaLog extends Model
     protected function casts(): array
     {
         return [
+            'user_id' => 'integer',
+            'media_item_id' => 'integer',
             'status' => MediaStatus::class,
             'started' => AsRoughDate::class,
             'finished' => AsRoughDate::class,
