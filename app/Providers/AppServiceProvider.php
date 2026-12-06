@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Services\Tmdb\FakeTmdbClient;
+use App\Services\Tmdb\TmdbClient;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -15,7 +17,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(TmdbClient::class, fn (): TmdbClient => config('services.tmdb.fake') && ! $this->app->isProduction()
+            ? new FakeTmdbClient
+            : new TmdbClient(
+                token: config('services.tmdb.token'),
+                baseUrl: config('services.tmdb.base_url'),
+                imageBaseUrl: config('services.tmdb.image_base_url'),
+            ));
     }
 
     /**

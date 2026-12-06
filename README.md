@@ -206,6 +206,36 @@ The app needs PHP 8.4.28 or newer, which fixes the security flaws PHP announced 
 
 The PHP requirement in `composer.json` must also never be lower than the oldest PHP version the locked packages accept. Dependabot resolves updates against the lowest PHP version that requirement allows, so a requirement lower than what the locked packages need makes every Dependabot run for the PHP packages fail and no update is ever proposed. A test fails if the requirement falls behind. If it does, raise the requirement in `composer.json` to the version it names, refresh the lock file with `composer update --lock`, and commit both.
 
+### Trying Show Search Locally
+
+Show search uses [TMDB](https://www.themoviedb.org/). To use the real TMDB, put an API Read Access Token from [your TMDB API settings](https://www.themoviedb.org/settings/api) in `.env` as `TMDB_TOKEN`.
+
+To try search without a token or a network, use the built-in stand-in for TMDB instead:
+
+1. Turn it on in `.env`:
+
+    ```dotenv
+    TMDB_FAKE=true
+    ```
+
+2. Clear the cached config so the change is picked up:
+
+    ```bash
+    ./vendor/bin/sail artisan config:clear
+    ```
+
+Then open **Search for a TV show** in the sidebar. The stand-in knows a few shows, one for each case the search page handles:
+
+| Search for    | What you see                                                     |
+| ------------- | ---------------------------------------------------------------- |
+| `office`      | Two shows called The Office, told apart by year and poster.      |
+| `severance`   | Severance.                                                       |
+| `pilot`       | A show with no known air date or poster.                         |
+| `offline`     | The message asking you to try again later, as if TMDB were down. |
+| Anything else | No shows found.                                                  |
+
+`TMDB_FAKE` is ignored in production, so the real TMDB is always used there.
+
 ### Production Image
 
 The `Dockerfile` in the repo root builds the image that gets deployed, separate from the Sail development image in `docker/8.4`. A first stage installs the production PHP dependencies and builds the frontend. A second stage copies the results into a smaller runtime image with nginx, php-fpm and the SQL Server drivers. The container runs as a non-root user and serves the app on port `8080`. On start it caches the config, routes and views, links storage and runs the migrations.
@@ -258,6 +288,8 @@ The full set is in `.env.example`. The ones the template relies on:
 | `QUEUE_CONNECTION`            | Queue backend, `database` by default.                                      |
 | `CACHE_STORE`                 | Cache backend, `database` by default.                                      |
 | `MAIL_MAILER`                 | Mail transport, `log` by default so emails are written to the log.         |
+| `TMDB_TOKEN`                  | TMDB API Read Access Token, used by show search.                           |
+| `TMDB_FAKE`                   | Uses a built-in stand-in for TMDB when `true`. Ignored in production.      |
 
 ### Branding
 
