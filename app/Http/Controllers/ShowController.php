@@ -3,10 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Shows\AddShow;
-use App\Enums\MediaType;
+use App\Enums\MediaStatus;
+use App\Http\Controllers\Concerns\FindsArchivedShows;
 use App\Models\MediaItem;
+use App\Models\MediaLog;
 use App\Services\Tmdb\TmdbClient;
 use App\Services\Tmdb\TmdbUnavailableException;
+use App\Support\RoughDate;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,6 +19,8 @@ use Inertia\Response;
 
 class ShowController extends Controller
 {
+    use FindsArchivedShows;
+
     /**
      * Add a show from TMDB to the user's archive, with its seasons and
      * episodes, and open its page.
@@ -49,6 +54,18 @@ class ShowController extends Controller
 
         $show->load(['children.children' => fn ($query) => $query->orderBy('number')->orderBy('id')]);
 
+        // The user's finished logs for this show's episodes, found through
+        // subqueries so a long-running show doesn't need thousands of IDs.
+        $watched = MediaLog::query()
+            ->where('user_id', $request->user()->id)
+            ->where('status', MediaStatus::Finished)
+            ->whereIn('media_item_id', MediaItem::query()->select('id')->whereIn(
+                'parent_id',
+                MediaItem::query()->select('id')->where('parent_id', $show->id),
+            ))
+            ->get()
+            ->keyBy('media_item_id');
+
         $seasons = $show->children
             ->sortBy([
                 fn (MediaItem $a, MediaItem $b) => ($a->number === 0) <=> ($b->number === 0),
@@ -59,11 +76,13 @@ class ShowController extends Controller
                 'id' => $season->id,
                 'number' => $season->number,
                 'title' => $season->title,
+                'watchedCount' => $season->children->filter(fn (MediaItem $episode) => $watched->has($episode->id))->count(),
                 'episodes' => $season->children->map(fn (MediaItem $episode) => [
                     'id' => $episode->id,
                     'number' => $episode->number,
                     'title' => $episode->title,
                     'releasedOn' => $episode->released_on?->toDateString(),
+                    'watched' => $this->watched($watched->get($episode->id)),
                 ])->values()->all(),
             ])
             ->values()
@@ -86,14 +105,7 @@ class ShowController extends Controller
      */
     public function episode(Request $request, MediaItem $show, MediaItem $episode, TmdbClient $tmdb): JsonResponse
     {
-        $this->ensureInArchive($request, $show);
-
-        $season = $episode->parent;
-
-        abort_unless(
-            $episode->type === MediaType::Episode && $season?->parent_id === $show->id,
-            404,
-        );
+        $season = $this->ensureEpisodeOf($request, $show, $episode);
 
         abort_if($show->tmdb_id === null || $season->number === null || $episode->number === null, 404);
 
@@ -109,13 +121,23 @@ class ShowController extends Controller
     }
 
     /**
-     * Only shows the user has added can be opened, and only shows at all.
+     * When an episode was watched, as its date's precision and its date, or
+     * null when it hasn't been watched.
+     *
+     * @return array{precision: string, date: string|null, hasReaction: bool}|null
      */
-    private function ensureInArchive(Request $request, MediaItem $show): void
+    private function watched(?MediaLog $log): ?array
     {
-        abort_unless(
-            $show->type === MediaType::Show && $show->logs()->where('user_id', $request->user()->id)->exists(),
-            404,
-        );
+        if ($log === null) {
+            return null;
+        }
+
+        $finished = $log->finished ?? RoughDate::unknown();
+
+        return [
+            'precision' => $finished->precision->value,
+            'date' => $finished->date?->toDateString(),
+            'hasReaction' => $log->reaction !== null,
+        ];
     }
 }
