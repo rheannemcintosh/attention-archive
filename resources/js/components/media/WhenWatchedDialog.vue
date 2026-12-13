@@ -28,13 +28,15 @@ import type { RouteDefinition } from '@/wayfinder';
 /**
  * Asks when something was watched: on a date, in a month, in a year, or at
  * an unknown time, and sends the answer to the given route as a precision
- * and a date (2019-06-12, 2019-06 or 2019).
+ * and a date (2019-06-12, 2019-06 or 2019), along with any extra data. Extra
+ * fields can be put in the default slot.
  */
 const props = defineProps<{
     title: string;
     description?: string;
     action: RouteDefinition<'put'> | null;
     current: RoughDate | null;
+    data?: Record<string, unknown>;
 }>();
 
 const open = defineModel<boolean>('open', { required: true });
@@ -95,6 +97,7 @@ function submit(): void {
     }
 
     form.transform((data) => ({
+        ...props.data,
         precision: data.precision,
         date: {
             day: data.day,
@@ -201,6 +204,8 @@ function submit(): void {
                         required
                     />
                 </div>
+
+                <slot />
 
                 <InputError :message="error" />
 

@@ -57,6 +57,15 @@ final readonly class RoughDate
         };
     }
 
+    /**
+     * Today where it is latest, in UTC+14: no later date has yet begun
+     * anywhere in the world.
+     */
+    public static function latestToday(): CarbonImmutable
+    {
+        return CarbonImmutable::now('Pacific/Kiritimati')->startOfDay();
+    }
+
     public function equals(self $other): bool
     {
         return $this->precision === $other->precision
