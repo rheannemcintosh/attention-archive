@@ -5,6 +5,7 @@ import { computed, reactive, ref } from 'vue';
 import Heading from '@/components/Heading.vue';
 import WhenWatchedDialog from '@/components/media/WhenWatchedDialog.vue';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import {
     Collapsible,
     CollapsibleContent,
@@ -25,6 +26,7 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import type { RoughDate } from '@/lib/roughDate';
 import { formatRoughDate, today } from '@/lib/roughDate';
@@ -34,6 +36,8 @@ import {
     destroy as unmarkWatched,
     update as markWatched,
 } from '@/routes/shows/episodes/watched';
+import { update as markSeasonWatched } from '@/routes/shows/seasons/watched';
+import { update as markShowWatched } from '@/routes/shows/watched';
 
 type Episode = {
     id: number;
@@ -149,17 +153,99 @@ function watchedToday(episode: Episode): void {
     );
 }
 
-// The episode whose date is being chosen or changed.
-const choosing = ref<Episode | null>(null);
+// What is being marked as watched, or whose date is being changed: one
+// episode, every episode of a season, or every episode of the show.
+type Choosing =
+    | { kind: 'episode'; episode: Episode }
+    | { kind: 'season'; season: Season }
+    | { kind: 'show' };
+
+const choosing = ref<Choosing | null>(null);
 const choosingOpen = ref(false);
-const choosingAction = computed(() =>
-    choosing.value ? markWatched(episodeArgs(choosing.value)) : null,
-);
+
+// Specials are left out of the whole show unless they're asked for.
+const includeSpecials = ref(false);
+
+const choosingDialog = computed(() => {
+    const target = choosing.value;
+
+    switch (target?.kind) {
+        case 'episode':
+            return {
+                title: target.episode.watched
+                    ? 'Change when you watched it'
+                    : 'When did you watch it?',
+                description: target.episode.title,
+                action: markWatched(episodeArgs(target.episode)),
+                current: target.episode.watched,
+                data: undefined,
+            };
+        case 'season':
+            return {
+                title: `When did you watch ${target.season.title}?`,
+                description: `Every episode that's out is marked as watched then. Episodes you've already marked keep their dates.`,
+                action: markSeasonWatched({
+                    show: props.show.id,
+                    season: target.season.id,
+                }),
+                current: null,
+                data: undefined,
+            };
+        case 'show':
+            return {
+                title: `When did you watch ${props.show.title}?`,
+                description: `Every episode that's out is marked as watched then. Episodes you've already marked keep their dates.`,
+                action: markShowWatched(props.show.id),
+                current: null,
+                data: { include_specials: includeSpecials.value },
+            };
+        default:
+            return null;
+    }
+});
 
 function chooseWhen(episode: Episode): void {
-    choosing.value = episode;
+    choosing.value = { kind: 'episode', episode };
     choosingOpen.value = true;
 }
+
+function chooseWhenSeason(season: Season): void {
+    choosing.value = { kind: 'season', season };
+    choosingOpen.value = true;
+}
+
+function chooseWhenShow(): void {
+    choosing.value = { kind: 'show' };
+    includeSpecials.value = false;
+    choosingOpen.value = true;
+}
+
+function isSpecials(season: Season): boolean {
+    return season.number === 0;
+}
+
+// Episodes that are out and not yet watched, which marking their season or
+// the show would mark. An episode without a release date isn't out yet.
+function unwatchedCount(season: Season): number {
+    const now = today();
+
+    return season.episodes.filter(
+        (episode) =>
+            episode.watched === null &&
+            episode.releasedOn !== null &&
+            episode.releasedOn <= now,
+    ).length;
+}
+
+const canMarkShow = computed(() =>
+    props.seasons.some((season) => unwatchedCount(season) > 0),
+);
+
+const hasUnwatchedSpecials = computed(() =>
+    props.seasons.some(
+        (season) => isSpecials(season) && unwatchedCount(season) > 0,
+    ),
+);
 
 // The episode waiting for the user to confirm it should be unmarked, as its
 // reaction would be removed too.
@@ -213,17 +299,28 @@ function formatDate(date: string | null): string {
                 "
             />
 
-            <Button v-if="show.imdbUrl" variant="outline" as-child>
-                <a
-                    :href="show.imdbUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-test="imdb-link"
+            <div class="flex flex-wrap gap-2">
+                <Button
+                    v-if="canMarkShow"
+                    variant="outline"
+                    data-test="mark-show-watched"
+                    @click="chooseWhenShow"
                 >
-                    <ExternalLink />
-                    View on IMDb
-                </a>
-            </Button>
+                    Mark show as watched
+                </Button>
+
+                <Button v-if="show.imdbUrl" variant="outline" as-child>
+                    <a
+                        :href="show.imdbUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-test="imdb-link"
+                    >
+                        <ExternalLink />
+                        View on IMDb
+                    </a>
+                </Button>
+            </div>
         </div>
 
         <p
@@ -240,16 +337,28 @@ function formatDate(date: string | null): string {
             class="flex flex-col gap-2"
             data-test="season"
         >
-            <div class="flex items-baseline justify-between gap-4">
+            <div class="flex items-center justify-between gap-4">
                 <h3 class="font-medium">{{ season.title }}</h3>
-                <span
-                    v-if="season.episodes.length > 0"
-                    class="text-muted-foreground text-sm"
-                    data-test="season-progress"
-                >
-                    {{ season.watchedCount }} of
-                    {{ season.episodes.length }} watched
-                </span>
+                <div class="flex items-center gap-2">
+                    <span
+                        v-if="season.episodes.length > 0"
+                        class="text-muted-foreground text-sm"
+                        data-test="season-progress"
+                    >
+                        {{ season.watchedCount }} of
+                        {{ season.episodes.length }} watched
+                    </span>
+                    <Button
+                        v-if="unwatchedCount(season) > 0"
+                        variant="ghost"
+                        size="sm"
+                        :aria-label="`Mark ${season.title} as watched`"
+                        data-test="mark-season-watched"
+                        @click="chooseWhenSeason(season)"
+                    >
+                        Mark season as watched
+                    </Button>
+                </div>
             </div>
 
             <p
@@ -384,15 +493,24 @@ function formatDate(date: string | null): string {
 
     <WhenWatchedDialog
         v-model:open="choosingOpen"
-        :title="
-            choosing?.watched
-                ? 'Change when you watched it'
-                : 'When did you watch it?'
-        "
-        :description="choosing?.title"
-        :action="choosingAction"
-        :current="choosing?.watched ?? null"
-    />
+        :title="choosingDialog?.title ?? ''"
+        :description="choosingDialog?.description"
+        :action="choosingDialog?.action ?? null"
+        :current="choosingDialog?.current ?? null"
+        :data="choosingDialog?.data"
+    >
+        <div
+            v-if="choosing?.kind === 'show' && hasUnwatchedSpecials"
+            class="flex items-center gap-3"
+        >
+            <Checkbox
+                id="include-specials"
+                v-model="includeSpecials"
+                data-test="include-specials"
+            />
+            <Label for="include-specials">Include specials</Label>
+        </div>
+    </WhenWatchedDialog>
 
     <Dialog v-model:open="unmarkingOpen">
         <DialogContent>

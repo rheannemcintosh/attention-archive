@@ -20,6 +20,20 @@ trait FindsArchivedShows
     }
 
     /**
+     * A season can only be reached through its own show, which must be in
+     * the user's archive.
+     */
+    private function ensureSeasonOf(Request $request, MediaItem $show, MediaItem $season): void
+    {
+        $this->ensureInArchive($request, $show);
+
+        abort_unless(
+            $season->type === MediaType::Season && $season->parent_id === $show->id,
+            404,
+        );
+    }
+
+    /**
      * An episode can only be reached through its own show, which must be in
      * the user's archive. Returns the episode's season.
      */

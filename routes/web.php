@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\EpisodeWatchedController;
+use App\Http\Controllers\SeasonWatchedController;
 use App\Http\Controllers\ShowController;
 use App\Http\Controllers\ShowSearchController;
+use App\Http\Controllers\ShowWatchedController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
@@ -13,6 +15,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('shows/search', ShowSearchController::class)->name('shows.search');
     Route::post('shows', [ShowController::class, 'store'])->name('shows.store');
     Route::get('shows/{show}', [ShowController::class, 'show'])->whereNumber('show')->name('shows.show');
+    Route::put('shows/{show}/watched', ShowWatchedController::class)->whereNumber('show')->name('shows.watched.update');
+    Route::put('shows/{show}/seasons/{season}/watched', SeasonWatchedController::class)->whereNumber(['show', 'season'])->name('shows.seasons.watched.update');
     Route::get('shows/{show}/episodes/{episode}', [ShowController::class, 'episode'])->whereNumber(['show', 'episode'])->name('shows.episodes.show');
     Route::put('shows/{show}/episodes/{episode}/watched', [EpisodeWatchedController::class, 'update'])->whereNumber(['show', 'episode'])->name('shows.episodes.watched.update');
     Route::delete('shows/{show}/episodes/{episode}/watched', [EpisodeWatchedController::class, 'destroy'])->whereNumber(['show', 'episode'])->name('shows.episodes.watched.destroy');

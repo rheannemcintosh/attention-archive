@@ -4,7 +4,6 @@ namespace App\Http\Requests\Shows;
 
 use App\Enums\DatePrecision;
 use App\Support\RoughDate;
-use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -28,7 +27,9 @@ class MarkWatchedRequest extends FormRequest
      */
     public function rules(): array
     {
-        $today = self::latestToday();
+        // The browser sends its own today, which may already be tomorrow in
+        // UTC, so the latest today anywhere is allowed.
+        $today = RoughDate::latestToday();
 
         return [
             'precision' => ['required', Rule::enum(DatePrecision::class)],
@@ -84,15 +85,5 @@ class MarkWatchedRequest extends FormRequest
     private function precision(): ?DatePrecision
     {
         return DatePrecision::tryFrom((string) $this->input('precision'));
-    }
-
-    /**
-     * Today where it is latest, in UTC+14. The browser sends its own today,
-     * which may already be tomorrow in UTC, and this allows it without
-     * allowing any date that hasn't yet begun somewhere.
-     */
-    private static function latestToday(): CarbonImmutable
-    {
-        return CarbonImmutable::now('Pacific/Kiritimati');
     }
 }
