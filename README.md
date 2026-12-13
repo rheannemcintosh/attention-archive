@@ -356,15 +356,17 @@ The `dependabot-jira` workflow creates a Dependency Update work item in Jira for
 - **Labels:** `dependabot_` followed by each of the pull request's language labels, such as `dependabot_php`.
 - **Parent:** that year's `Dependabot Updates for YYYY` epic, found in Jira by name.
 
-The workflow then renames the pull request to `<key> | <summary>`, which links it to the work item in Jira, and labels it with the epic as `<epic key> | <epic summary>`, creating the label the first time a new year's epic is used. If there's no epic for the year yet, the work item is created without one, the pull request gets no epic label, and the run finishes with a notice. It only runs when the pull request is opened, so a rebase never creates a second work item. The Jira project key and the Updates field's ID are set at the top of the workflow, so change `JIRA_PROJECT` when you make a new app from this template.
+The workflow then renames the pull request to `<key> | <summary>`, which links it to the work item in Jira, and labels it with the epic as `<epic key> | <epic summary>`, creating the label the first time a new year's epic is used. If there's no epic for the year yet, the work item is created without one, the pull request gets no epic label, and the run finishes with a notice. It only runs when the pull request is opened, so a rebase never creates a second work item. The Jira project key, the Updates field's ID and the Jira site's address are set at the top of the workflow, so change `JIRA_PROJECT` and `JIRA_SITE_URL` when you make a new app from this template. `JIRA_SITE_URL` is only used for the link to the new work item in the run's summary.
 
 The workflow needs these secrets. Workflows that Dependabot starts can't read Actions secrets, so add them under Settings, Secrets and variables, Dependabot. Until they are set, the workflow skips with a notice:
 
-| Secret           | Description                                                                                   |
-| ---------------- | --------------------------------------------------------------------------------------------- |
-| `JIRA_BASE_URL`  | The Jira site, such as `https://example.atlassian.net`.                                       |
-| `JIRA_EMAIL`     | The email address of the Atlassian account that creates the work items.                       |
-| `JIRA_API_TOKEN` | An [API token](https://id.atlassian.com/manage-profile/security/api-tokens) for that account. |
+| Secret           | Description                                                                                                                                                                                                                  |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `JIRA_BASE_URL`  | Where the workflow sends its Jira API calls. With a scoped API token, the gateway address `https://api.atlassian.com/ex/jira/<cloud id>`. With a classic API token, the Jira site, such as `https://example.atlassian.net`.  |
+| `JIRA_EMAIL`     | The email address of the Atlassian account that creates the work items.                                                                                                                                                      |
+| `JIRA_API_TOKEN` | An [API token](https://id.atlassian.com/manage-profile/security/api-tokens) for that account.                                                                                                                                |
+
+A scoped API token is safer, because it can only read and create Jira work items. Create one with **Create API token with scopes**, choose Jira, and give it `read:jira-work` and `write:jira-work`. A scoped token only works through the gateway address, which needs the site's cloud ID: open `https://<your site>.atlassian.net/_edge/tenant_info` and copy `cloudId`.
 
 ## Deployment
 
