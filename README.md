@@ -360,11 +360,11 @@ The workflow then renames the pull request to `<key> | <summary>`, which links i
 
 The workflow needs these secrets. Workflows that Dependabot starts can't read Actions secrets, so add them under Settings, Secrets and variables, Dependabot. Until they are set, the workflow skips with a notice:
 
-| Secret           | Description                                                                                                                                                                                                                  |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `JIRA_BASE_URL`  | Where the workflow sends its Jira API calls. With a scoped API token, the gateway address `https://api.atlassian.com/ex/jira/<cloud id>`. With a classic API token, the Jira site, such as `https://example.atlassian.net`.  |
-| `JIRA_EMAIL`     | The email address of the Atlassian account that creates the work items.                                                                                                                                                      |
-| `JIRA_API_TOKEN` | An [API token](https://id.atlassian.com/manage-profile/security/api-tokens) for that account.                                                                                                                                |
+| Secret           | Description                                                                                                                                                                                                                 |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `JIRA_BASE_URL`  | Where the workflow sends its Jira API calls. With a scoped API token, the gateway address `https://api.atlassian.com/ex/jira/<cloud id>`. With a classic API token, the Jira site, such as `https://example.atlassian.net`. |
+| `JIRA_EMAIL`     | The email address of the Atlassian account that creates the work items.                                                                                                                                                     |
+| `JIRA_API_TOKEN` | An [API token](https://id.atlassian.com/manage-profile/security/api-tokens) for that account.                                                                                                                               |
 
 A scoped API token is safer, because it can only read and create Jira work items. Create one with **Create API token with scopes**, choose Jira, and give it `read:jira-work` and `write:jira-work`. A scoped token only works through the gateway address, which needs the site's cloud ID: open `https://<your site>.atlassian.net/_edge/tenant_info` and copy `cloudId`.
 
