@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { LayoutGrid, Search, Tv } from '@lucide/vue';
+import { LayoutGrid, Search, SmilePlus, Tv } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
@@ -14,6 +14,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as reactions } from '@/routes/reactions';
 import { index, search } from '@/routes/shows';
 import type { NavItem } from '@/types';
 
@@ -27,6 +28,11 @@ const mainNavItems: NavItem[] = [
         title: 'My shows',
         href: index(),
         icon: Tv,
+    },
+    {
+        title: 'My reactions',
+        href: reactions(),
+        icon: SmilePlus,
     },
     {
         title: 'Search for a TV show',

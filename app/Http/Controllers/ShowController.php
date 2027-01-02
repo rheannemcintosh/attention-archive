@@ -100,6 +100,12 @@ class ShowController extends Controller
 
         $log = MediaLog::query()->whereBelongsTo($request->user())->whereBelongsTo($show)->firstOrFail();
 
+        $seasonReactions = MediaLog::query()
+            ->whereBelongsTo($request->user())
+            ->whereIn('media_item_id', $show->children()->select('id'))
+            ->get()
+            ->keyBy('media_item_id');
+
         $seasons = $show->children
             ->sortBy([
                 fn (MediaItem $a, MediaItem $b) => ($a->number === 0) <=> ($b->number === 0),
@@ -110,6 +116,7 @@ class ShowController extends Controller
                 'id' => $season->id,
                 'number' => $season->number,
                 'title' => $season->title,
+                'reaction' => $seasonReactions->get($season->id)?->reaction?->value,
                 'watchedCount' => $season->children->filter(fn (MediaItem $episode) => $watched->has($episode->id))->count(),
                 'episodes' => $season->children->map(fn (MediaItem $episode) => [
                     'id' => $episode->id,
@@ -129,6 +136,7 @@ class ShowController extends Controller
                 'firstAirYear' => $show->released_on?->year,
                 'imdbUrl' => $show->imdb_id === null ? null : 'https://www.imdb.com/title/'.rawurlencode($show->imdb_id).'/',
                 'status' => $this->status($log),
+                'reaction' => $log->reaction?->value,
             ],
             'seasons' => $seasons,
         ]);
@@ -171,10 +179,10 @@ class ShowController extends Controller
     }
 
     /**
-     * When an episode was watched, as its date's precision and its date, or
-     * null when it hasn't been watched.
+     * When an episode was watched, as its date's precision and its date, and
+     * the user's reaction to it, or null when it hasn't been watched.
      *
-     * @return array{precision: string, date: string|null, hasReaction: bool}|null
+     * @return array{precision: string, date: string|null, reaction: string|null}|null
      */
     private function watched(?MediaLog $log): ?array
     {
@@ -184,7 +192,7 @@ class ShowController extends Controller
 
         return [
             ...($log->finished ?? RoughDate::unknown())->toArray(),
-            'hasReaction' => $log->reaction !== null,
+            'reaction' => $log->reaction?->value,
         ];
     }
 }
