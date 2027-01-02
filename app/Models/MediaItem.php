@@ -6,6 +6,7 @@ use App\Enums\MediaType;
 use Carbon\CarbonImmutable;
 use Database\Factories\MediaItemFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -56,6 +57,18 @@ class MediaItem extends Model
     public function children(): HasMany
     {
         return $this->hasMany(MediaItem::class, 'parent_id');
+    }
+
+    /**
+     * Every episode of a show, found through its seasons.
+     *
+     * @return Builder<MediaItem>
+     */
+    public function episodes(): Builder
+    {
+        return MediaItem::query()
+            ->where('type', MediaType::Episode)
+            ->whereIn('parent_id', MediaItem::query()->select('id')->where('parent_id', $this->id));
     }
 
     /**

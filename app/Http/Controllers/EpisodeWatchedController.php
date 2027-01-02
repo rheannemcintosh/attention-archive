@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Shows\TrackShowProgress;
 use App\Enums\MediaStatus;
 use App\Http\Controllers\Concerns\FindsArchivedShows;
 use App\Http\Requests\Shows\MarkWatchedRequest;
@@ -22,14 +23,16 @@ class EpisodeWatchedController extends Controller
     /**
      * Mark the episode as watched, or change when it was watched.
      */
-    public function update(MarkWatchedRequest $request, MediaItem $show, MediaItem $episode): RedirectResponse
+    public function update(MarkWatchedRequest $request, MediaItem $show, MediaItem $episode, TrackShowProgress $track): RedirectResponse
     {
         $this->ensureEpisodeOf($request, $show, $episode);
 
-        MediaLog::updateOrCreate(
+        $when = $request->roughDate();
+
+        $track($request->user(), $show, $when, fn () => MediaLog::updateOrCreate(
             ['user_id' => $request->user()->id, 'media_item_id' => $episode->id],
-            ['status' => MediaStatus::Finished, 'finished' => $request->roughDate()],
-        );
+            ['status' => MediaStatus::Finished, 'finished' => $when],
+        ));
 
         return back();
     }

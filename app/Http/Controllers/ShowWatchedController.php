@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Shows\MarkEpisodesWatched;
+use App\Actions\Shows\TrackShowProgress;
 use App\Http\Controllers\Concerns\FindsArchivedShows;
 use App\Http\Controllers\Concerns\ReportsEpisodesMarked;
 use App\Http\Requests\Shows\MarkShowWatchedRequest;
@@ -18,7 +19,7 @@ class ShowWatchedController extends Controller
     use FindsArchivedShows;
     use ReportsEpisodesMarked;
 
-    public function __invoke(MarkShowWatchedRequest $request, MediaItem $show, MarkEpisodesWatched $mark): RedirectResponse
+    public function __invoke(MarkShowWatchedRequest $request, MediaItem $show, MarkEpisodesWatched $mark, TrackShowProgress $track): RedirectResponse
     {
         $this->ensureInArchive($request, $show);
 
@@ -29,7 +30,14 @@ class ShowWatchedController extends Controller
             $seasons->where(fn ($query) => $query->whereNull('number')->orWhere('number', '!=', 0));
         }
 
-        $this->reportEpisodesMarked($mark($request->user(), $seasons, $request->roughDate()));
+        $when = $request->roughDate();
+
+        $this->reportEpisodesMarked($track(
+            $request->user(),
+            $show,
+            $when,
+            fn () => $mark($request->user(), $seasons, $when),
+        ));
 
         return back();
     }

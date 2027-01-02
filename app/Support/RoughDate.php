@@ -66,6 +66,36 @@ final readonly class RoughDate
         return CarbonImmutable::now('Pacific/Kiritimati')->startOfDay();
     }
 
+    /**
+     * Whether this date is certainly before the other: even the last day it
+     * could be is before the first day the other could be. June 2019 isn't
+     * before 12 June 2019, and nothing is before or after an unknown date.
+     */
+    public function isBefore(self $other): bool
+    {
+        $last = match ($this->precision) {
+            DatePrecision::Day => $this->date,
+            DatePrecision::Month => $this->date?->endOfMonth(),
+            DatePrecision::Year => $this->date?->endOfYear(),
+            DatePrecision::Unknown => null,
+        };
+
+        return $last !== null && $other->date !== null && $last->lessThan($other->date);
+    }
+
+    /**
+     * The date as the pages use it.
+     *
+     * @return array{precision: string, date: string|null}
+     */
+    public function toArray(): array
+    {
+        return [
+            'precision' => $this->precision->value,
+            'date' => $this->date?->toDateString(),
+        ];
+    }
+
     public function equals(self $other): bool
     {
         return $this->precision === $other->precision
