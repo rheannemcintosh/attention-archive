@@ -3,6 +3,7 @@ import { Head, router } from '@inertiajs/vue3';
 import { ChevronDown, ChevronRight, ExternalLink } from '@lucide/vue';
 import { computed, reactive, ref } from 'vue';
 import Heading from '@/components/Heading.vue';
+import ShowStatus from '@/components/media/ShowStatus.vue';
 import WhenWatchedDialog from '@/components/media/WhenWatchedDialog.vue';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -28,9 +29,10 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
+import type { StatusDetails } from '@/lib/mediaStatus';
 import type { RoughDate } from '@/lib/roughDate';
 import { formatRoughDate, today } from '@/lib/roughDate';
-import { search } from '@/routes/shows';
+import { index } from '@/routes/shows';
 import { show as episodePage } from '@/routes/shows/episodes';
 import {
     destroy as unmarkWatched,
@@ -61,6 +63,7 @@ const props = defineProps<{
         title: string;
         firstAirYear: number | null;
         imdbUrl: string | null;
+        status: StatusDetails;
     };
     seasons: Season[];
 }>();
@@ -69,8 +72,8 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Search for a TV show',
-                href: search(),
+                title: 'My shows',
+                href: index(),
             },
         ],
     },
@@ -322,6 +325,8 @@ function formatDate(date: string | null): string {
                 </Button>
             </div>
         </div>
+
+        <ShowStatus :show="show" />
 
         <p
             v-if="seasons.length === 0"

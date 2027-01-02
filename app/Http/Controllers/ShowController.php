@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\Shows\AddShow;
 use App\Enums\MediaStatus;
+use App\Enums\MediaType;
 use App\Http\Controllers\Concerns\FindsArchivedShows;
 use App\Models\MediaItem;
 use App\Models\MediaLog;
@@ -20,6 +21,40 @@ use Inertia\Response;
 class ShowController extends Controller
 {
     use FindsArchivedShows;
+
+    /**
+     * List the shows in the user's archive by name, all of them or only those
+     * being watched, finished or dropped.
+     */
+    public function index(Request $request): Response
+    {
+        $status = $request->enum('status', MediaStatus::class);
+
+        if ($status === MediaStatus::Planned) {
+            $status = null;
+        }
+
+        $shows = MediaLog::query()
+            ->whereBelongsTo($request->user())
+            ->whereRelation('mediaItem', 'type', MediaType::Show)
+            ->when($status, fn ($query) => $query->where('status', $status))
+            ->with('mediaItem')
+            ->get()
+            ->sortBy(fn (MediaLog $log) => $log->mediaItem->title, SORT_NATURAL | SORT_FLAG_CASE)
+            ->map(fn (MediaLog $log) => [
+                'id' => $log->mediaItem->id,
+                'title' => $log->mediaItem->title,
+                'firstAirYear' => $log->mediaItem->released_on?->year,
+                'status' => $this->status($log),
+            ])
+            ->values()
+            ->all();
+
+        return Inertia::render('shows/Index', [
+            'shows' => $shows,
+            'status' => $status?->value,
+        ]);
+    }
 
     /**
      * Add a show from TMDB to the user's archive, with its seasons and
@@ -59,12 +94,11 @@ class ShowController extends Controller
         $watched = MediaLog::query()
             ->where('user_id', $request->user()->id)
             ->where('status', MediaStatus::Finished)
-            ->whereIn('media_item_id', MediaItem::query()->select('id')->whereIn(
-                'parent_id',
-                MediaItem::query()->select('id')->where('parent_id', $show->id),
-            ))
+            ->whereIn('media_item_id', $show->episodes()->select('id'))
             ->get()
             ->keyBy('media_item_id');
+
+        $log = MediaLog::query()->whereBelongsTo($request->user())->whereBelongsTo($show)->firstOrFail();
 
         $seasons = $show->children
             ->sortBy([
@@ -94,6 +128,7 @@ class ShowController extends Controller
                 'title' => $show->title,
                 'firstAirYear' => $show->released_on?->year,
                 'imdbUrl' => $show->imdb_id === null ? null : 'https://www.imdb.com/title/'.rawurlencode($show->imdb_id).'/',
+                'status' => $this->status($log),
             ],
             'seasons' => $seasons,
         ]);
@@ -121,6 +156,21 @@ class ShowController extends Controller
     }
 
     /**
+     * Where the user is with a show, and when they started it and finished or
+     * dropped it. A date is null when it was never given.
+     *
+     * @return array{value: string, started: array{precision: string, date: string|null}|null, finished: array{precision: string, date: string|null}|null}
+     */
+    private function status(MediaLog $log): array
+    {
+        return [
+            'value' => $log->status->value,
+            'started' => $log->started?->toArray(),
+            'finished' => $log->finished?->toArray(),
+        ];
+    }
+
+    /**
      * When an episode was watched, as its date's precision and its date, or
      * null when it hasn't been watched.
      *
@@ -132,11 +182,8 @@ class ShowController extends Controller
             return null;
         }
 
-        $finished = $log->finished ?? RoughDate::unknown();
-
         return [
-            'precision' => $finished->precision->value,
-            'date' => $finished->date?->toDateString(),
+            ...($log->finished ?? RoughDate::unknown())->toArray(),
             'hasReaction' => $log->reaction !== null,
         ];
     }
