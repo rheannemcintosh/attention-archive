@@ -50,15 +50,21 @@ Keep track of everything you watch and read.
 
 ### The Problem
 
-It is hard to remember what you have watched across years of TV, or where you left a show off.
+It is hard to remember what you have watched and read: whether you have seen something, where you left a show off, and what you thought of it. Without that, choosing what to watch or read next starts from nothing each time.
 
-Most of that history is in the past, so the exact date is often long forgotten. If a tracker insists on one, you either guess or don't record the show at all.
+Most of that history is in the past, so the exact date is often long forgotten. If a tracker insists on one, you either guess or leave it out. Streaming services remember what you played, but only on their own service, and trackers often cover just one kind of thing. [The full problem statement](product/problem-statement.md) sets this out in detail.
+
+Attention Archive is built first for [the Avid Archivist](product/personas.md#persona-1--the-avid-archivist), who wants a record of everything they watch and read, and later for [the Casual Chooser](product/personas.md#persona-2--the-casual-chooser), who mostly wants help deciding what to put on next.
 
 ### The Idea
 
-Attention Archive keeps a record of what you have watched, and lets you be honest about when. A date can be a day, a month, a year or not known at all, so an old favourite is as easy to record as last night's episode.
+The [vision](product/vision.md) is that nothing you watch or read is lost to memory, so you always know what you've finished, how you felt about it, and what to enjoy next.
 
-It starts with TV shows. Your history is stored separately from the details of each show, so that other things you watch and read can be added later without starting again.
+It starts with a record that lets you be honest about when. A date can be a day, a month, a year or not known at all, so an old favourite is as easy to record as last night's episode.
+
+Today that record covers TV shows. Your history is stored separately from the details of each show, so that other things you watch and read can be added later without starting again.
+
+The [product strategy](product/strategy.md) sets the order of work. Next is finishing TV shows, with a status and a reaction for each, and then movies. After that come recommendations based on what you liked and disliked, followed by books and YouTube videos. The [idea tree](product/capabilities.md) shows everything the product could do, and is also drawn as [a diagram](product/capability_tree.svg).
 
 ## Features
 
