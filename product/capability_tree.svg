@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="994" height="1278" viewBox="0 0 994 1278" role="img" aria-labelledby="title"><title id="title">Attention Archive capability tree</title>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#333}.bg{fill:#fff}@media (prefers-color-scheme:dark){text{fill:#ddd}.bg{fill:#1e1e1e}}</style>
+<rect class="bg" width="994" height="1278"/>
+<path d="M24.0,644.5H194.1" stroke="#1f77b4" stroke-width="3"/><text x="29.0" y="638.5" font-size="20">Attention Archive</text>
+<path d="M194.1,644.5C234.1,644.5,234.1,67.0,274.1,67.0" fill="none" stroke="#1f77b4" stroke-width="2.5"/>
+<path d="M274.1,67.0H469.6" stroke="#1f77b4" stroke-width="2.5"/><text x="279.1" y="61.0" font-size="18">Account Management</text>
+<path d="M469.6,67.0C509.6,67.0,509.6,42.0,549.6,42.0" fill="none" stroke="#1f77b4" stroke-width="1.75"/>
+<path d="M549.6,42.0H602.0" stroke="#1f77b4" stroke-width="1.75"/><text x="554.6" y="36.0" font-size="15">Log In</text>
+<path d="M469.6,67.0C509.6,67.0,509.6,67.0,549.6,67.0" fill="none" stroke="#1f77b4" stroke-width="1.75"/>
+<path d="M549.6,67.0H677.2" stroke="#1f77b4" stroke-width="1.75"/><text x="554.6" y="61.0" font-size="15">Manage Account</text>
+<path d="M469.6,67.0C509.6,67.0,509.6,92.0,549.6,92.0" fill="none" stroke="#1f77b4" stroke-width="1.75"/>
+<path d="M549.6,92.0H727.0" stroke="#1f77b4" stroke-width="1.75"/><text x="554.6" y="86.0" font-size="15">Keep an Archive Private</text>
+<path d="M194.1,644.5C234.1,644.5,234.1,185.0,274.1,185.0" fill="none" stroke="#ff7f0e" stroke-width="2.5"/>
+<path d="M274.1,185.0H371.0" stroke="#ff7f0e" stroke-width="2.5"/><text x="279.1" y="179.0" font-size="18">TV Shows</text>
+<path d="M371.0,185.0C411.0,185.0,411.0,135.0,451.0,135.0" fill="none" stroke="#ff7f0e" stroke-width="1.75"/>
+<path d="M451.0,135.0H613.6" stroke="#ff7f0e" stroke-width="1.75"/><text x="456.0" y="129.0" font-size="15">Search for a TV Show</text>
+<path d="M371.0,185.0C411.0,185.0,411.0,160.0,451.0,160.0" fill="none" stroke="#ff7f0e" stroke-width="1.75"/>
+<path d="M451.0,160.0H762.0" stroke="#ff7f0e" stroke-width="1.75"/><text x="456.0" y="154.0" font-size="15">Add a Show with Its Seasons and Episodes</text>
+<path d="M371.0,185.0C411.0,185.0,411.0,185.0,451.0,185.0" fill="none" stroke="#ff7f0e" stroke-width="1.75"/>
+<path d="M451.0,185.0H638.0" stroke="#ff7f0e" stroke-width="1.75"/><text x="456.0" y="179.0" font-size="15">See a Season&#x27;s Progress</text>
+<path d="M371.0,185.0C411.0,185.0,411.0,210.0,451.0,210.0" fill="none" stroke="#ff7f0e" stroke-width="1.75"/>
+<path d="M451.0,210.0H674.0" stroke="#ff7f0e" stroke-width="1.75"/><text x="456.0" y="204.0" font-size="15">Read an Episode&#x27;s Description</text>
+<path d="M371.0,185.0C411.0,185.0,411.0,235.0,451.0,235.0" fill="none" stroke="#ff7f0e" stroke-width="1.75"/>
+<path d="M451.0,235.0H618.9" stroke="#ff7f0e" stroke-width="1.75"/><text x="456.0" y="229.0" font-size="15">Bring In New Episodes</text>
+<path d="M194.1,644.5C234.1,644.5,234.1,290.5,274.1,290.5" fill="none" stroke="#2ca02c" stroke-width="2.5"/>
+<path d="M274.1,290.5H344.5" stroke="#2ca02c" stroke-width="2.5"/><text x="279.1" y="284.5" font-size="18">Movies</text>
+<path d="M344.5,290.5C384.5,290.5,384.5,278.0,424.5,278.0" fill="none" stroke="#2ca02c" stroke-width="1.75"/>
+<path d="M424.5,278.0H565.9" stroke="#2ca02c" stroke-width="1.75"/><text x="429.5" y="272.0" font-size="15">Search for a Movie</text>
+<path d="M344.5,290.5C384.5,290.5,384.5,303.0,424.5,303.0" fill="none" stroke="#2ca02c" stroke-width="1.75"/>
+<path d="M424.5,303.0H521.4" stroke="#2ca02c" stroke-width="1.75"/><text x="429.5" y="297.0" font-size="15">Add a Movie</text>
+<path d="M194.1,644.5C234.1,644.5,234.1,371.0,274.1,371.0" fill="none" stroke="#d62728" stroke-width="2.5"/>
+<path d="M274.1,371.0H337.1" stroke="#d62728" stroke-width="2.5"/><text x="279.1" y="365.0" font-size="18">Books</text>
+<path d="M337.1,371.0C377.1,371.0,377.1,346.0,417.1,346.0" fill="none" stroke="#d62728" stroke-width="1.75"/>
+<path d="M417.1,346.0H552.1" stroke="#d62728" stroke-width="1.75"/><text x="422.1" y="340.0" font-size="15">Search for a Book</text>
+<path d="M337.1,371.0C377.1,371.0,377.1,371.0,417.1,371.0" fill="none" stroke="#d62728" stroke-width="1.75"/>
+<path d="M417.1,371.0H507.6" stroke="#d62728" stroke-width="1.75"/><text x="422.1" y="365.0" font-size="15">Add a Book</text>
+<path d="M337.1,371.0C377.1,371.0,377.1,396.0,417.1,396.0" fill="none" stroke="#d62728" stroke-width="1.75"/>
+<path d="M417.1,396.0H716.4" stroke="#d62728" stroke-width="1.75"/><text x="422.1" y="390.0" font-size="15">Record How Far Through a Book You Are</text>
+<path d="M194.1,644.5C234.1,644.5,234.1,464.0,274.1,464.0" fill="none" stroke="#9467bd" stroke-width="2.5"/>
+<path d="M274.1,464.0H425.0" stroke="#9467bd" stroke-width="2.5"/><text x="279.1" y="458.0" font-size="18">YouTube Videos</text>
+<path d="M425.0,464.0C465.0,464.0,465.0,439.0,505.0,439.0" fill="none" stroke="#9467bd" stroke-width="1.75"/>
+<path d="M505.0,439.0H688.9" stroke="#9467bd" stroke-width="1.75"/><text x="510.0" y="433.0" font-size="15">Add a Video from Its Link</text>
+<path d="M425.0,464.0C465.0,464.0,465.0,464.0,505.0,464.0" fill="none" stroke="#9467bd" stroke-width="1.75"/>
+<path d="M505.0,464.0H683.6" stroke="#9467bd" stroke-width="1.75"/><text x="510.0" y="458.0" font-size="15">Add a Channel or Series</text>
+<path d="M425.0,464.0C465.0,464.0,465.0,489.0,505.0,489.0" fill="none" stroke="#9467bd" stroke-width="1.75"/>
+<path d="M505.0,489.0H729.2" stroke="#9467bd" stroke-width="1.75"/><text x="510.0" y="483.0" font-size="15">Import YouTube Watch History</text>
+<path d="M194.1,644.5C234.1,644.5,234.1,582.0,274.1,582.0" fill="none" stroke="#8c564b" stroke-width="2.5"/>
+<path d="M274.1,582.0H371.0" stroke="#8c564b" stroke-width="2.5"/><text x="279.1" y="576.0" font-size="18">Recording</text>
+<path d="M371.0,582.0C411.0,582.0,411.0,532.0,451.0,532.0" fill="none" stroke="#8c564b" stroke-width="1.75"/>
+<path d="M451.0,532.0H721.7" stroke="#8c564b" stroke-width="1.75"/><text x="456.0" y="526.0" font-size="15">Mark Something as Watched or Read</text>
+<path d="M371.0,582.0C411.0,582.0,411.0,557.0,451.0,557.0" fill="none" stroke="#8c564b" stroke-width="1.75"/>
+<path d="M451.0,557.0H738.7" stroke="#8c564b" stroke-width="1.75"/><text x="456.0" y="551.0" font-size="15">Give an Exact, Rough or Unknown Date</text>
+<path d="M371.0,582.0C411.0,582.0,411.0,582.0,451.0,582.0" fill="none" stroke="#8c564b" stroke-width="1.75"/>
+<path d="M451.0,582.0H763.1" stroke="#8c564b" stroke-width="1.75"/><text x="456.0" y="576.0" font-size="15">Mark a Whole Season or Show as Watched</text>
+<path d="M371.0,582.0C411.0,582.0,411.0,607.0,451.0,607.0" fill="none" stroke="#8c564b" stroke-width="1.75"/>
+<path d="M451.0,607.0H664.5" stroke="#8c564b" stroke-width="1.75"/><text x="456.0" y="601.0" font-size="15">Change or Remove a Record</text>
+<path d="M371.0,582.0C411.0,582.0,411.0,632.0,451.0,632.0" fill="none" stroke="#8c564b" stroke-width="1.75"/>
+<path d="M451.0,632.0H663.4" stroke="#8c564b" stroke-width="1.75"/><text x="456.0" y="626.0" font-size="15">Record a Rewatch or Reread</text>
+<path d="M194.1,644.5C234.1,644.5,234.1,712.5,274.1,712.5" fill="none" stroke="#e377c2" stroke-width="2.5"/>
+<path d="M274.1,712.5H338.1" stroke="#e377c2" stroke-width="2.5"/><text x="279.1" y="706.5" font-size="18">Status</text>
+<path d="M338.1,712.5C378.1,712.5,378.1,675.0,418.1,675.0" fill="none" stroke="#e377c2" stroke-width="1.75"/>
+<path d="M418.1,675.0H604.1" stroke="#e377c2" stroke-width="1.75"/><text x="423.1" y="669.0" font-size="15">Save Something for Later</text>
+<path d="M338.1,712.5C378.1,712.5,378.1,700.0,418.1,700.0" fill="none" stroke="#e377c2" stroke-width="1.75"/>
+<path d="M418.1,700.0H539.4" stroke="#e377c2" stroke-width="1.75"/><text x="423.1" y="694.0" font-size="15">Mark as Started</text>
+<path d="M338.1,712.5C378.1,712.5,378.1,725.0,418.1,725.0" fill="none" stroke="#e377c2" stroke-width="1.75"/>
+<path d="M418.1,725.0H547.9" stroke="#e377c2" stroke-width="1.75"/><text x="423.1" y="719.0" font-size="15">Mark as Finished</text>
+<path d="M338.1,712.5C378.1,712.5,378.1,750.0,418.1,750.0" fill="none" stroke="#e377c2" stroke-width="1.75"/>
+<path d="M418.1,750.0H549.0" stroke="#e377c2" stroke-width="1.75"/><text x="423.1" y="744.0" font-size="15">Mark as Dropped</text>
+<path d="M194.1,644.5C234.1,644.5,234.1,818.0,274.1,818.0" fill="none" stroke="#7f7f7f" stroke-width="2.5"/>
+<path d="M274.1,818.0H368.9" stroke="#7f7f7f" stroke-width="2.5"/><text x="279.1" y="812.0" font-size="18">Reactions</text>
+<path d="M368.9,818.0C408.9,818.0,408.9,793.0,448.9,793.0" fill="none" stroke="#7f7f7f" stroke-width="1.75"/>
+<path d="M448.9,793.0H943.3" stroke="#7f7f7f" stroke-width="1.75"/><text x="453.9" y="787.0" font-size="15">React to Anything (Painful, Passable, Pleasant, Praiseworthy, Perfect)</text>
+<path d="M368.9,818.0C408.9,818.0,408.9,818.0,448.9,818.0" fill="none" stroke="#7f7f7f" stroke-width="1.75"/>
+<path d="M448.9,818.0H650.7" stroke="#7f7f7f" stroke-width="1.75"/><text x="453.9" y="812.0" font-size="15">Change or Clear a Reaction</text>
+<path d="M368.9,818.0C408.9,818.0,408.9,843.0,448.9,843.0" fill="none" stroke="#7f7f7f" stroke-width="1.75"/>
+<path d="M448.9,843.0H593.5" stroke="#7f7f7f" stroke-width="1.75"/><text x="453.9" y="837.0" font-size="15">Add a Note on Why</text>
+<path d="M194.1,644.5C234.1,644.5,234.1,923.5,274.1,923.5" fill="none" stroke="#bcbd22" stroke-width="2.5"/>
+<path d="M274.1,923.5H367.8" stroke="#bcbd22" stroke-width="2.5"/><text x="279.1" y="917.5" font-size="18">Collection</text>
+<path d="M367.8,923.5C407.8,923.5,407.8,886.0,447.8,886.0" fill="none" stroke="#bcbd22" stroke-width="1.75"/>
+<path d="M447.8,886.0H657.1" stroke="#bcbd22" stroke-width="1.75"/><text x="452.8" y="880.0" font-size="15">See Everything in One Place</text>
+<path d="M367.8,923.5C407.8,923.5,407.8,911.0,447.8,911.0" fill="none" stroke="#bcbd22" stroke-width="1.75"/>
+<path d="M447.8,911.0H688.9" stroke="#bcbd22" stroke-width="1.75"/><text x="452.8" y="905.0" font-size="15">Filter by Type, Status or Reaction</text>
+<path d="M367.8,923.5C407.8,923.5,407.8,936.0,447.8,936.0" fill="none" stroke="#bcbd22" stroke-width="1.75"/>
+<path d="M447.8,936.0H605.1" stroke="#bcbd22" stroke-width="1.75"/><text x="452.8" y="930.0" font-size="15">Search the Collection</text>
+<path d="M367.8,923.5C407.8,923.5,407.8,961.0,447.8,961.0" fill="none" stroke="#bcbd22" stroke-width="1.75"/>
+<path d="M447.8,961.0H621.0" stroke="#bcbd22" stroke-width="1.75"/><text x="452.8" y="955.0" font-size="15">See What&#x27;s in Progress</text>
+<path d="M194.1,644.5C234.1,644.5,234.1,1079.0,274.1,1079.0" fill="none" stroke="#17becf" stroke-width="2.5"/>
+<path d="M274.1,1079.0H443.1" stroke="#17becf" stroke-width="2.5"/><text x="279.1" y="1073.0" font-size="18">Recommendations</text>
+<path d="M443.1,1079.0C483.1,1079.0,483.1,1004.0,523.1,1004.0" fill="none" stroke="#17becf" stroke-width="1.75"/>
+<path d="M523.1,1004.0H704.8" stroke="#17becf" stroke-width="1.75"/><text x="528.1" y="998.0" font-size="15">Suggest Something New</text>
+<path d="M443.1,1079.0C483.1,1079.0,483.1,1029.0,523.1,1029.0" fill="none" stroke="#17becf" stroke-width="1.75"/>
+<path d="M523.1,1029.0H807.6" stroke="#17becf" stroke-width="1.75"/><text x="528.1" y="1023.0" font-size="15">Suggest Something from the Saved List</text>
+<path d="M443.1,1079.0C483.1,1079.0,483.1,1054.0,523.1,1054.0" fill="none" stroke="#17becf" stroke-width="1.75"/>
+<path d="M523.1,1054.0H723.9" stroke="#17becf" stroke-width="1.75"/><text x="528.1" y="1048.0" font-size="15">Say Why It Was Suggested</text>
+<path d="M443.1,1079.0C483.1,1079.0,483.1,1079.0,523.1,1079.0" fill="none" stroke="#17becf" stroke-width="1.75"/>
+<path d="M523.1,1079.0H703.7" stroke="#17becf" stroke-width="1.75"/><text x="528.1" y="1073.0" font-size="15">Turn Down a Suggestion</text>
+<path d="M443.1,1079.0C483.1,1079.0,483.1,1104.0,523.1,1104.0" fill="none" stroke="#17becf" stroke-width="1.75"/>
+<path d="M523.1,1104.0H782.2" stroke="#17becf" stroke-width="1.75"/><text x="528.1" y="1098.0" font-size="15">Mark a Suggestion as Already Seen</text>
+<path d="M443.1,1079.0C483.1,1079.0,483.1,1129.0,523.1,1129.0" fill="none" stroke="#17becf" stroke-width="1.75"/>
+<path d="M523.1,1129.0H789.6" stroke="#17becf" stroke-width="1.75"/><text x="528.1" y="1123.0" font-size="15">Choose the Type of Thing to Suggest</text>
+<path d="M443.1,1079.0C483.1,1079.0,483.1,1154.0,523.1,1154.0" fill="none" stroke="#17becf" stroke-width="1.75"/>
+<path d="M523.1,1154.0H851.1" stroke="#17becf" stroke-width="1.75"/><text x="528.1" y="1148.0" font-size="15">Get Suggestions from a Few Quick Reactions</text>
+<path d="M194.1,644.5C234.1,644.5,234.1,1222.0,274.1,1222.0" fill="none" stroke="#1f77b4" stroke-width="2.5"/>
+<path d="M274.1,1222.0H398.5" stroke="#1f77b4" stroke-width="2.5"/><text x="279.1" y="1216.0" font-size="18">Looking Back</text>
+<path d="M398.5,1222.0C438.5,1222.0,438.5,1197.0,478.5,1197.0" fill="none" stroke="#1f77b4" stroke-width="1.75"/>
+<path d="M478.5,1197.0H821.4" stroke="#1f77b4" stroke-width="1.75"/><text x="483.5" y="1191.0" font-size="15">See a Timeline of What Was Watched and Read</text>
+<path d="M398.5,1222.0C438.5,1222.0,438.5,1222.0,478.5,1222.0" fill="none" stroke="#1f77b4" stroke-width="1.75"/>
+<path d="M478.5,1222.0H734.5" stroke="#1f77b4" stroke-width="1.75"/><text x="483.5" y="1216.0" font-size="15">See a Summary of a Month or Year</text>
+<path d="M398.5,1222.0C438.5,1222.0,438.5,1247.0,478.5,1247.0" fill="none" stroke="#1f77b4" stroke-width="1.75"/>
+<path d="M478.5,1247.0H757.8" stroke="#1f77b4" stroke-width="1.75"/><text x="483.5" y="1241.0" font-size="15">See What You Tend to Like and Dislike</text>
+</svg>
