@@ -34,6 +34,7 @@ Keep track of everything you watch and read.
     - [Say When, As Well As You Remember](#say-when-as-well-as-you-remember)
     - [Catch Up on Years of TV](#catch-up-on-years-of-tv)
     - [Know Where You Are With Each Show](#know-where-you-are-with-each-show)
+    - [React in One Word](#react-in-one-word)
     - [Keep It to Yourself](#keep-it-to-yourself)
 - [How It Works](#how-it-works)
     - [Architecture](#architecture)
@@ -94,6 +95,12 @@ Mark a show as started, finished or dropped, with the same choice of dates. Watc
 
 **My shows** lists everything in your archive. Filter it by Watching, Finished or Dropped to find the shows you are in the middle of.
 
+### React in One Word
+
+Give an episode, season or show a reaction instead of a score out of ten. From worst to best, they are Painful, Passable, Pleasant, Praiseworthy and Perfect. Reacting to an episode you haven't marked as watched marks it for you, with no date.
+
+**My reactions** lists everything you have reacted to. Filter it by one reaction to find your favourites again.
+
 ### Keep It to Yourself
 
 Everyone has their own account, and only sees their own archive and history. You can protect your account with two-factor sign-in or a passkey.
@@ -132,7 +139,7 @@ Attention Archive is a single [Laravel](https://laravel.com/) app. Its pages are
 Two [SQL Server](https://www.microsoft.com/sql-server) tables hold the archive:
 
 - **Media items** are the shows, seasons and episodes. Each season points to its show, and each episode to its season. They are shared, so a show that two people add is only stored once.
-- **Media logs** are each person's own history: which items they have watched, where they are with each show, and when. A date is saved with how much of it is known, so "June 2019" is never mistaken for 1 June 2019.
+- **Media logs** are each person's own history: which items they have watched, where they are with each show, when, and how they felt about it. A date is saved with how much of it is known, so "June 2019" is never mistaken for 1 June 2019.
 
 Show details come from [TMDB](https://www.themoviedb.org/). The server asks for them, so the access token never reaches the browser. Adding a show saves its seasons and episodes, but an episode's description is fetched only when you open it. If TMDB can't be reached, search and adding shows stop working for a while, but everything already in your archive can still be seen and changed.
 

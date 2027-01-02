@@ -144,8 +144,8 @@ test('the show page shows which episodes are watched and how many of each season
         ->get(route('shows.show', $this->show))
         ->assertInertia(fn (Assert $page) => $page
             ->where('seasons.0.watchedCount', 2)
-            ->where('seasons.0.episodes.0.watched', ['precision' => 'month', 'date' => '2019-06-01', 'hasReaction' => true])
-            ->where('seasons.0.episodes.1.watched', ['precision' => 'unknown', 'date' => null, 'hasReaction' => false])
+            ->where('seasons.0.episodes.0.watched', ['precision' => 'month', 'date' => '2019-06-01', 'reaction' => 'perfect'])
+            ->where('seasons.0.episodes.1.watched', ['precision' => 'unknown', 'date' => null, 'reaction' => null])
             ->where('seasons.0.episodes.2.watched', null)
         );
 });

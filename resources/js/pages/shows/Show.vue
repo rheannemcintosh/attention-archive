@@ -3,6 +3,7 @@ import { Head, router } from '@inertiajs/vue3';
 import { ChevronDown, ChevronRight, ExternalLink } from '@lucide/vue';
 import { computed, reactive, ref } from 'vue';
 import Heading from '@/components/Heading.vue';
+import ReactionPicker from '@/components/media/ReactionPicker.vue';
 import ShowStatus from '@/components/media/ShowStatus.vue';
 import WhenWatchedDialog from '@/components/media/WhenWatchedDialog.vue';
 import { Button } from '@/components/ui/button';
@@ -30,6 +31,7 @@ import {
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import type { StatusDetails } from '@/lib/mediaStatus';
+import type { Reaction } from '@/lib/reaction';
 import type { RoughDate } from '@/lib/roughDate';
 import { formatRoughDate, today } from '@/lib/roughDate';
 import { index } from '@/routes/shows';
@@ -46,13 +48,14 @@ type Episode = {
     number: number | null;
     title: string;
     releasedOn: string | null;
-    watched: (RoughDate & { hasReaction: boolean }) | null;
+    watched: (RoughDate & { reaction: Reaction | null }) | null;
 };
 
 type Season = {
     id: number;
     number: number | null;
     title: string;
+    reaction: Reaction | null;
     watchedCount: number;
     episodes: Episode[];
 };
@@ -64,6 +67,7 @@ const props = defineProps<{
         firstAirYear: number | null;
         imdbUrl: string | null;
         status: StatusDetails;
+        reaction: Reaction | null;
     };
     seasons: Season[];
 }>();
@@ -256,7 +260,7 @@ const unmarking = ref<Episode | null>(null);
 const unmarkingOpen = ref(false);
 
 function unmark(episode: Episode, confirmed = false): void {
-    if (episode.watched?.hasReaction && !confirmed) {
+    if (episode.watched?.reaction && !confirmed) {
         unmarking.value = episode;
         unmarkingOpen.value = true;
 
@@ -326,7 +330,15 @@ function formatDate(date: string | null): string {
             </div>
         </div>
 
-        <ShowStatus :show="show" />
+        <div class="flex flex-wrap items-center gap-3">
+            <ShowStatus :show="show" />
+            <ReactionPicker
+                :show-id="show.id"
+                :item="show"
+                :reaction="show.reaction"
+                variant="outline"
+            />
+        </div>
 
         <p
             v-if="seasons.length === 0"
@@ -342,8 +354,17 @@ function formatDate(date: string | null): string {
             class="flex flex-col gap-2"
             data-test="season"
         >
-            <div class="flex items-center justify-between gap-4">
-                <h3 class="font-medium">{{ season.title }}</h3>
+            <div
+                class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1"
+            >
+                <div class="flex items-center gap-2">
+                    <h3 class="font-medium">{{ season.title }}</h3>
+                    <ReactionPicker
+                        :show-id="show.id"
+                        :item="season"
+                        :reaction="season.reaction"
+                    />
+                </div>
                 <div class="flex items-center gap-2">
                     <span
                         v-if="season.episodes.length > 0"
@@ -382,9 +403,11 @@ function formatDate(date: string | null): string {
                     <Collapsible
                         @update:open="(open) => open && loadDetails(episode)"
                     >
-                        <div class="flex items-center gap-2 pr-2">
+                        <div
+                            class="flex flex-wrap items-center gap-x-2 pr-2 pb-2 lg:flex-nowrap lg:pb-0"
+                        >
                             <CollapsibleTrigger
-                                class="hover:bg-muted/50 focus-visible:ring-ring/50 group flex min-w-0 flex-1 items-baseline gap-3 px-3 py-2 text-left outline-none focus-visible:ring-[3px]"
+                                class="hover:bg-muted/50 focus-visible:ring-ring/50 group flex min-w-0 basis-full items-baseline gap-3 px-3 py-2 text-left outline-none focus-visible:ring-[3px] lg:flex-1"
                             >
                                 <ChevronRight
                                     class="text-muted-foreground size-4 shrink-0 self-center transition-transform group-data-[state=open]:rotate-90"
@@ -405,8 +428,18 @@ function formatDate(date: string | null): string {
                                 </span>
                             </CollapsibleTrigger>
 
+                            <div class="shrink-0 lg:w-36">
+                                <ReactionPicker
+                                    :show-id="show.id"
+                                    :item="episode"
+                                    :reaction="
+                                        episode.watched?.reaction ?? null
+                                    "
+                                />
+                            </div>
+
                             <div
-                                class="flex w-52 shrink-0 items-center justify-end gap-1"
+                                class="ml-auto flex shrink-0 items-center justify-end gap-1 lg:w-52"
                             >
                                 <template v-if="episode.watched">
                                     <span class="text-sm" data-test="seen">
